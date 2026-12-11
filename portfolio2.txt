@@ -1,0 +1,185 @@
+--- PAGE 1 ---
+ 
+ 
+Portfolio 
+Computer Vision: 
+– Sheet 2 – 
+ 
+ 
+Portfolio 2 includes two exercises 
+Your goal is to apply your computer vision knowledge to two realistic challenges: diagnosing 
+unexpected model behavior and developing efficient models for resource-constrained edge 
+deployment. Each assignment is worth 15 points, and you must complete both assignments 
+to achieve the full score. 
+Your submission should include: 
+• the compressed model 
+• your implementation code (as a well-structured Python file following best coding 
+practices) 
+• a short presentation of your solutions, covering 
+o your analyses 
+o evaluation results 
+o an overview of the Assignment 1 and 2 solutions 
+This is a group assignment. Each team may consist of up to 5 members. 
+To enable an individual and differentiated assessment, your submission must contain a short 
+contribution statement that clearly specifies which task(s) each group member was primarily 
+responsible for. Multiple group members may collaborate on a task, but the individual 
+contribution of each group member must still be clearly identifiable. 
+Each group member must be able to explain and defend their own contribution during the 
+presentation and should have a general understanding of the overall solution. 
+Both solutions will be presented in a session, with 15 minutes allocated for the entire 
+presentation. 
+Here you can find the data for this portfolio. 
+ 
+ 
+ 
+Fakultät Informatik und 
+Wirtschaftsinformatik 
+ 
+Lecturer: Prof. Dr. Dominik Seuß 
+
+--- PAGE 2 ---
+Assignment 1: Model Forensics (15 Points) 
+After the success of your automated waste sorting project, your team has gained a 
+reputation within the company for solving difficult computer vision problems. As a result, 
+colleagues increasingly ask for your support when they need help and additional expertise. 
+A team of colleagues has developed an image classification system for a customer that 
+distinguishes between waterbirds and landbirds. During internal evaluation, the model 
+achieved an accuracy of 99% for waterbirds and 98% for landbirds. Based on these results, 
+the model was considered ready for deployment. However, the customer is far from 
+satisfied. In real-world use, the model's performance does not meet expectations at all. To 
+demonstrate the problem, the customer has provided five example images on which the 
+system behaves unexpectedly. 
+Your colleagues are unable to explain the discrepancy between their excellent internal 
+results and the customer's experience. They therefore ask your team to investigate the 
+model and determine what might be going wrong. 
+Your Tasks 
+Your goal is to conduct a systematic forensic analysis of the provided model. Rather than 
+immediately modifying or retraining it, you should first investigate its behavior, formulate 
+plausible hypotheses about the cause of its failure, and design experiments that allow you to 
+test these hypotheses. 
+Task 1: Initial Inspection and Hypothesis Formation (5 Points) 
+Begin your investigation by examining the provided customer examples and the predictions 
+of the trained model. 
+• Visually inspect the images and the corresponding model predictions 
+• Analyze the model's behavior and identify patterns that may help explain its unexpected 
+performance 
+• Formulate one or more plausible hypotheses about what the model may have learned 
+and why its internal evaluation results might not reflect its performance in the 
+customer's application 
+Task 2: Design and Perform a Forensic Analysis (6 Points) 
+Develop a systematic approach for investigating your hypotheses. 
+Your analysis should include both visual and quantitative methods. Select suitable methods 
+that allow you to investigate what information the model uses when making its predictions. 
+For each method: 
+• explain what you intend to measure or visualize 
+• explain how the method can help test your hypothesis 
+• apply the method 
+• and interpret the results 
+
+--- PAGE 3 ---
+Where appropriate, design additional experiments in which you deliberately modify or 
+control aspects of the input data to determine whether the model behaves as predicted by 
+your hypothesis. 
+Your experiments should be designed such that they provide evidence either for or against 
+your proposed explanation of the model's behavior. 
+Task 3: Diagnosis and Verification (4 Points) 
+Based on the results of your forensic analysis, provide a final diagnosis of the model. 
+• Summarize the evidence obtained from your visualizations, quantitative analysis, and 
+experiments. 
+• State which of your initial hypotheses are supported or rejected by your findings. 
+• Discuss why the original internal evaluation could produce such high accuracy values 
+despite the problems observed by the customer. 
+Your conclusions should be supported by evidence from your experiments. A plausible 
+explanation alone is not sufficient. Your analysis should demonstrate why the available 
+evidence supports your final diagnosis. 
+Assignment 2: Efficient Aerial Land-Use Classification (15 Points) 
+Classifying land use from aerial imagery is an important component of environmental 
+monitoring and large-scale mapping. In a new public-sector project, your consortium has 
+been tasked with automatically classifying different types of land observed during aerial 
+surveys. There is, however, a practical challenge: the aircraft used for data acquisition has a 
+strict payload limitation. Running a large neural network on power-hungry computing 
+hardware is therefore not a viable option. Every gram, watt, and compute operation 
+matters. 
+For training and evaluation, you have been provided with the EuroSAT dataset. Your 
+consortium partner has already completed their work package and developed a ResNet-
+based classification model achieving 98.44% accuracy. Their model provides excellent 
+predictive performance, but it was developed without considering deployment constraints. 
+Your task is to turn this high-performing model into an efficient edge-deployable solution. 
+The objective is therefore not simply to obtain the smallest possible model. Instead, you 
+must investigate how much computational complexity can be removed without sacrificing an 
+unacceptable amount of predictive performance and determine which hardware platform 
+represents a suitable target for deployment. 
+Your Tasks 
+Task 1: Model Compression (7 Points) 
+Starting from the provided ResNet model, develop and implement a strategy for reducing its 
+computational and/or memory requirements. 
+You may use one or multiple model compression techniques of your choice and may choose 
+your own experimental procedure. 
+
+--- PAGE 4 ---
+Your solution should: 
+• describe your compression procedure 
+• and evaluate the resulting compressed model or models 
+You are encouraged to investigate multiple compression configurations rather than 
+reporting only a single final model. 
+Clearly document all relevant design decisions and parameters required to reproduce your 
+approach. 
+Task 2: Finding the Accuracy–Efficiency Trade-off (4 Points) 
+Compare your compressed model variants with the original model. Your evaluation should 
+consider both predictive performance and computational efficiency. Select suitable 
+quantitative measures for this comparison and justify your choice. Your analysis should 
+answer the following questions: 
+• How much did your approach reduce the computational and/or memory requirements of 
+the original model? 
+• How strongly does increasing compression affect classification performance? 
+Present your results in a way that makes the relationship between model quality and model 
+efficiency clearly visible. Based on your experiments, select one compressed model as your 
+final candidate for edge deployment and justify your decision. 
+Task 3: Select the Edge Hardware (4 Points) 
+The final step is to determine where your compressed model should run. For the aerial 
+platform, three possible edge-computing devices are under consideration: 
+Property MAX78000FTHR Raspberry Pi 5 (8 GB) NVIDIA Jetson Orin Nano Super 
+Device class TinyML MCU + CNN accelerator Edge CPU Edge AI GPU 
+General-purpose RAM 128 KB SRAM 8 GB LPDDR4X 8 GB LPDDR5 
+Memory available for model 
+weights 
+442 KB dedicated CNN 
+memory Shared 8 GB RAM Shared 8 GB RAM 
+Persistent storage 512 KB internal Flash¹ microSD / NVMe microSD / NVMe 
+Inference hardware Dedicated CNN accelerator 4× Cortex-A76 @ 2.4 GHz NVIDIA Ampere GPU + Tensor Cores 
+FP32 inference Not on CNN accelerator yes yes 
+FP16 inference Not on CNN accelerator Runtime-dependent Hardware accelerated 
+INT8 inference No Runtime-dependent Hardware accelerated 
+Effective compute rate² 2 GOPS 20 GOPS 2,000 GOPS 
+Required throughput ≥ 20 FPS ≥ 20 FPS ≥ 20 FPS 
+Maximum latency ≤ 50 ms/image ≤ 50 ms/image ≤ 50 ms/image 
+Max. operations/image @ 20 
+FPS 100 MOP 1 GOP 100 GOP 
+Max. MACs/image @ 20 FPS³ 50 MMAC 500 MMAC 50 GMAC 
+
+--- PAGE 5 ---
+¹ External storage does not remove the internal CNN weight-memory limitation of the MAX78000 
+² These are design values defined for the assignment to allow a consistent comparison. In particular, the 
+Effective Compute Rate should not be presented as the manufacturer's theoretical peak performance 
+³ Assuming 1 MAC = 2 operations 
+Choose one of these platforms for deploying your final compressed model. Your 
+recommendation must be based on the results of your model analysis rather than simply 
+selecting the most powerful device. Estimate whether your final model can realistically be 
+deployed on the selected hardware. Your analysis should consider relevant constraints such 
+as: 
+• Model storage: Does the compressed model fit within the available storage? 
+• Runtime memory: Is the available RAM sufficient for the model, intermediate activations, 
+input data, and inference runtime? 
+• Computational requirements: How many operations does your model require per 
+inference, and how does this relate to the capabilities of the target hardware? 
+• Numerical precision: Does the device efficiently support the numerical representation 
+used by your compressed model, e.g. FP32, FP16, or INT8? 
+• Inference performance: Can the combination of model and hardware realistically satisfy 
+the required 20 images per second (≤ 50 ms per image, batch size 1)? 
+Where exact measurements on the target device are not possible, derive a reasonable 
+estimate from your experimental results and the provided hardware specifications. Clearly 
+state any assumptions you make. 
+Your recommendation should demonstrate that the deployment is technically plausible. 
+Simply arguing that a device is "fast enough" or has "sufficient memory" without relating its 
+specifications to the requirements of your compressed model is not sufficient. 
+ 
