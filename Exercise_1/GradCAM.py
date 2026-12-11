@@ -13,6 +13,7 @@ from waterbirds_model import CLASS_NAMES, load_model
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 CHECKPOINT_PATH = SCRIPT_DIR / "waterbirds_erm_resnet18_biased.pt"
+TEST_IMAGES_DIR = SCRIPT_DIR / "Test Images"
 OUTPUT_DIR = SCRIPT_DIR / "gradcam_results"
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 
@@ -35,8 +36,8 @@ if not args.experiment or Path(args.experiment).name != args.experiment:
     parser.error("--experiment must be a single folder name.")
 
 known_experiments = {
-    "original_images": SCRIPT_DIR / "images",
-    "birds_only": SCRIPT_DIR / "only_birds",
+    "original_images": TEST_IMAGES_DIR / "images",
+    "birds_only": TEST_IMAGES_DIR / "only_birds",
 }
 if args.input_dir is not None:
     image_dir = args.input_dir

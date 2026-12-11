@@ -11,8 +11,9 @@ from waterbirds_model import (
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 CHECKPOINT_PATH = SCRIPT_DIR / "waterbirds_erm_resnet18_biased.pt"
-IMAGE_DIR = SCRIPT_DIR / "images"
-ONLY_BIRDS_DIR = SCRIPT_DIR / "only_birds"
+TEST_IMAGES_DIR = SCRIPT_DIR / "Test Images"
+IMAGE_DIR = TEST_IMAGES_DIR / "images"
+ONLY_BIRDS_DIR = TEST_IMAGES_DIR / "only_birds"
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 
 preprocess = transforms.Compose(

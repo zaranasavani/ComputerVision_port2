@@ -11,8 +11,9 @@ from waterbirds_model import CLASS_NAMES, load_model
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 CHECKPOINT_PATH = SCRIPT_DIR / "waterbirds_erm_resnet18_biased.pt"
-BIRD_DIR = SCRIPT_DIR / "only_birds"
-BACKGROUND_DIR = SCRIPT_DIR / "only_bg"
+TEST_IMAGES_DIR = SCRIPT_DIR / "Test Images"
+BIRD_DIR = TEST_IMAGES_DIR / "only_birds"
+BACKGROUND_DIR = TEST_IMAGES_DIR / "only_bg"
 RESULTS_DIR = SCRIPT_DIR / "background_swap_results"
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 TRUE_CLASS_BY_SPECIES = {
